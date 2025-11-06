@@ -1,0 +1,20 @@
+# Prevent execution of any scripts in uploads directory
+<FilesMatch "\.(php|phtml|php3|php4|php5|pl|py|jsp|asp|sh|cgi)$">
+    Require all denied
+</FilesMatch>
+
+# Prevent access to .htaccess and hidden files
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Allow only specific file types (images, documents, PDFs)
+<FilesMatch "\.(jpg|jpeg|png|gif|pdf|doc|docx|xls|xlsx|txt|zip)$">
+    Require all granted
+</FilesMatch>
+
+# Disable directory browsing
+Options -Indexes
+
+# Prevent direct access to uploaded files (optional - uncomment if needed)
+# Require all denied
